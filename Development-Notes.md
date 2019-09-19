@@ -9,7 +9,14 @@ https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/c
 * How to import minimized upstream Chromium code
 
 ```
+git clone -b master https://github.com/btwiuse/naiveproxy && cd naiveproxy
+newbr=77.0.3865.90
+git checkout -b $newbr
+echo $newbr > CHROMIUM_VERSION
+git add CHROMIUM_VERSION
+git commit -m '' --allow-empty-message
 ./tools/import-upstream.sh
+# resolve merge conflicts
 ```
 (Creates a branch at `chromium-<version>`)
 
